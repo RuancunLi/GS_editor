@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Review</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/model_editor.js') }}" defer></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Galfit Model Review</h1>
+        <form id="upload-form" enctype="multipart/form-data">
+            <label for="lyric-file">Upload a .lyric config file:</label>
+            <input type="file" id="lyric-file" name="lyric-file" accept=".lyric" required>
+            <button type="submit">Upload</button>
+        </form>
+        <div id="model-image-container">
+            <h2>Model Image</h2>
+            <img id="model-image" src="" alt="Model Image" style="display:none;">
+        </div>
+        <div id="parameters-container">
+            <h2>Edit Parameters</h2>
+            <form id="parameters-form">
+                <!-- Editable parameters will be dynamically inserted here -->
+            </form>
+            <button id="recalculate-button">Recalculate Model Image</button>
+        </div>
+    </div>
+    <script>
+        document.getElementById('upload-form').onsubmit = async function(event) {
+            event.preventDefault();
+            const formData = new FormData(this);
+            const response = await fetch('/upload', {
+                method: 'POST',
+                body: formData
+            });
+            const data = await response.json();
+            document.getElementById('model-image').src = data.model_image_url;
+            document.getElementById('model-image').style.display = 'block';
+            // Populate parameters form with data.parameters
+        };
+
+        document.getElementById('recalculate-button').onclick = async function() {
+            const parameters = {}; // Gather parameters from the form
+            const response = await fetch('/recalculate', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ parameters })
+            });
+            const data = await response.json();
+            document.getElementById('model-image').src = data.model_image_url;
+        };
+    </script>
+</body>
+</html>
