@@ -20,6 +20,7 @@ h1 {
     width: 80%;
     margin: auto;
     overflow: hidden;
+    max-height: 100vh;
 }
 
 form {
@@ -40,7 +41,8 @@ select {
     border-radius: 5px;
 }
 
-input[type="submit"] {
+input[type="submit"],
+button {
     background: #35424a;
     color: #ffffff;
     border: none;
@@ -49,7 +51,8 @@ input[type="submit"] {
     border-radius: 5px;
 }
 
-input[type="submit"]:hover {
+input[type="submit"]:hover,
+button:hover {
     background: #45a049;
 }
 
@@ -62,6 +65,56 @@ input[type="submit"]:hover {
     max-width: 100%;
     height: auto;
     border: 1px solid #ccc;
+}
+
+#model-images-grid {
+    display: block;
+    margin-top: 10px;
+}
+
+.model-image-card {
+    border: 1px solid #d2d2d2;
+    border-radius: 6px;
+    background: #fff;
+    padding: 8px;
+}
+
+.model-image-title {
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+}
+
+.model-image-card img {
+    width: 100%;
+    height: auto;
+    border: 1px solid #ccc;
+}
+
+.workspace-shell {
+    display: grid;
+    gap: 12px;
+    height: calc(100vh - 180px);
+    min-height: 520px;
+    --param-cols: 3;
+}
+
+.workspace-shell.split-mode {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr;
+}
+
+.workspace-shell.stack-mode {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+}
+
+.panel {
+    background: #ffffff;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.08);
+    padding: 12px;
+    overflow: auto;
 }
 
 .parameter-section {
@@ -79,4 +132,70 @@ input[type="submit"]:hover {
 .parameter label {
     display: block;
     margin-bottom: 5px;
+}
+
+.parameter-component {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 10px;
+    margin-bottom: 12px;
+    background: #fafafa;
+}
+
+.parameter-component legend {
+    font-weight: 700;
+    padding: 0 6px;
+}
+
+.parameter-row {
+    margin: 6px 0;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 6px;
+}
+
+.parameter-row label {
+    display: block;
+    font-size: 0.63rem;
+    color: #333;
+    margin-bottom: 4px;
+}
+
+.parameter-row input[type="text"] {
+    width: 65%;
+    font-size: 0.82rem;
+    padding: 6px 8px;
+}
+
+.preview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.subcomponent-title {
+    margin: 12px 0 6px;
+    font-size: 0.95rem;
+    color: #2b3f4a;
+}
+
+.params-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--param-cols), minmax(0, 1fr));
+    gap: 8px;
+}
+
+@media (max-width: 1000px) {
+    .workspace-shell.split-mode,
+    .workspace-shell.stack-mode {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        height: auto;
+    }
+
+    .workspace-shell {
+        --param-cols: 2;
+    }
 }

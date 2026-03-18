@@ -5,10 +5,16 @@ from werkzeug.utils import secure_filename
 
 file_handler = Blueprint('file_handler', __name__)
 
-UPLOAD_FOLDER = 'static/uploads'
+UPLOAD_FOLDER = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'static', 'uploads')
 ALLOWED_EXTENSIONS = {'lyric'}
 
 def ensure_upload_dir():
+    # If a file is accidentally present at the uploads path, move it aside.
+    if os.path.isfile(UPLOAD_FOLDER):
+        backup_path = f"{UPLOAD_FOLDER}.bak"
+        if os.path.exists(backup_path):
+            os.remove(backup_path)
+        os.rename(UPLOAD_FOLDER, backup_path)
     os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 def allowed_file(filename):
